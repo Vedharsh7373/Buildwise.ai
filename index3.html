@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BuildWise AI | Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101c32;--blue:#2563eb;--gold:#f5b400;--bg:#f4f6fa;--text:#17243a;--muted:#718096;--border:#e7ebf2;--green:#059669;--red:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh}
+button{cursor:pointer;border:0;font-weight:600;transition:.2s}
+.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:var(--navy);color:white;padding:25px 16px;display:flex;flex-direction:column;z-index:5}
+.logo{font-size:23px;font-weight:800;padding:5px 12px 30px}
+.logo span{color:var(--gold)}
+.menu{flex:1}
+.menu button{width:100%;display:flex;align-items:center;gap:13px;padding:13px 14px;margin:4px 0;border-radius:10px;background:transparent;color:#bdc9da;text-align:left;font-size:14px}
+.menu button:hover{background:#ffffff12;color:white}
+.menu button.active{background:var(--gold);color:#142039;font-weight:700}
+.logout{padding:13px;background:#9f2828;color:white;border-radius:10px}
+.logout:hover{background:#c0392b}
+.main{margin-left:250px;padding:28px;min-height:100vh;max-width:1700px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:16px;background:white;padding:22px 25px;border:1px solid var(--border);border-radius:16px;box-shadow:0 3px 14px #15233a08;flex-wrap:wrap}
+.header h1{font-size:22px;letter-spacing:-.5px}
+.company{color:var(--muted);font-size:13px;margin-top:5px}
+.regDate{font-size:12px;color:var(--muted)}
+.pageSection{margin-top:24px}
+.page-title{margin-bottom:18px}
+.page-title h2{font-size:22px}
+.page-title p{font-size:13px;color:var(--muted);margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-top:22px}
+.card{background:white;border:1px solid var(--border);border-radius:15px;padding:21px;box-shadow:0 3px 14px #15233a08}
+.card h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700}
+.value{font-size:29px;font-weight:800;margin-top:12px;letter-spacing:-1px}
+.gold{color:#b78300}
+.blue{color:var(--blue)}
+.green{color:var(--green)}
+.section{background:white;border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:0 3px 14px #15233a08}
+.section h2{font-size:19px;margin-bottom:18px}
+.form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input,select{min-width:145px;flex:1;padding:12px 13px;border:1px solid #dce2eb;border-radius:9px;background:white;color:var(--text);font-size:13px;outline:none}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb15}
+.btn{padding:12px 17px;background:var(--navy);color:white;border-radius:9px;font-size:13px}
+.btn:hover{background:var(--blue)}
+.btn.cancel{background:#edf0f5;color:#35445c}
+.btn.cancel:hover{background:#dce2eb}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:570px}
+th{text-align:left;background:#f7f9fc;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+td,th{padding:13px 12px;border-bottom:1px solid var(--border);font-size:13px}
+td{color:#334155}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:700}
+.badge.Working,.badge.Available,.badge.Active,.badge.Completed{background:#d1fae5;color:#065f46}
+.badge.Leave,.badge.LowStock{background:#fee2e2;color:#991b1b}
+.badge.Planning,.badge.Ordered,.badge.Pending{background:#fef3c7;color:#92400e}
+.action{padding:7px 10px;border-radius:7px;color:white;font-size:11px;margin:2px}
+.edit{background:#2563eb}.delete{background:#dc2626}.view{background:#059669}
+.progressBar{height:7px;width:110px;background:#e8edf5;border-radius:20px;overflow:hidden;margin-bottom:5px}
+.progressBar span{height:100%;display:block;background:var(--blue);border-radius:20px}
+.empty-row td{text-align:center;padding:25px;color:#94a3b8}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.mini-note{font-size:12px;color:var(--muted);line-height:1.6}
+.modal{display:none;position:fixed;inset:0;background:#07142699;z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:white;width:min(460px,100%);padding:27px;border-radius:16px;box-shadow:0 20px 60px #0003}
+.modal-box h2{margin-bottom:18px}
+.modal-box p{font-size:14px;line-height:1.8;color:#475569}
+.modal-box .btn{margin-top:18px}
+.toast{position:fixed;right:25px;bottom:25px;background:#102039;color:white;padding:14px 18px;border-radius:10px;box-shadow:0 10px 35px #0002;z-index:50;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;font-size:13px}
+.toast.show{opacity:1;transform:translateY(0)}
+.report-page{width:1100px;background:white;padding:55px;color:#17243a}
+.report-header{background:linear-gradient(100deg,#101c32,#2563eb);color:white;text-align:center;padding:35px;border-radius:16px}
+.report-company{margin:25px 0}
+.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.report-box{background:#f1f5f9;padding:25px;text-align:center;border-radius:12px}
+.report-box h3{font-size:14px;margin-bottom:12px}
+.report-box span{font-size:34px;font-weight:800}
+.report-footer{text-align:center;color:#718096;margin-top:30px;font-size:12px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{width:72px;padding:18px 9px}.logo{font-size:10px;text-align:center;padding:8px 0 25px}.menu button{justify-content:center;padding:13px 5px;font-size:17px}.menu button .label{display:none}.logout{font-size:0;padding:13px 5px}.logout:after{content:"↪";font-size:20px}.main{margin-left:72px;padding:16px}.header{padding:18px}.grid-two{grid-template-columns:1fr}.section{padding:17px}}
+@media(max-width:480px){.cards{grid-template-columns:1fr 1fr;gap:10px}.card{padding:15px}.value{font-size:22px}.header h1{font-size:18px}.main{padding:11px}.section{padding:14px}.form input,.form select{min-width:100%}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">🏗️ Build<span>Wise</span></div>
+  <nav class="menu">
+    <button data-section="dashboard" onclick="show('dashboard')">📊 <span class="label">Dashboard</span></button>
+    <button data-section="projects" onclick="show('projects')">🏗️ <span class="label">Projects</span></button>
+    <button data-section="workers" onclick="show('workers')">👷 <span class="label">Workers</span></button>
+    <button data-section="materials" onclick="show('materials')">🧱 <span class="label">Materials</span></button>
+    <button data-section="finance" onclick="show('finance')">💰 <span class="label">Finance</span></button>
+    <button data-section="safety" onclick="show('safety')">🦺 <span class="label">Safety</span></button>
+    <button data-section="reports" onclick="show('reports')">📄 <span class="label">Reports</span></button>
+  </nav>
+  <button class="logout" onclick="logout()">🚪 Logout</button>
+</aside>
+
+<main class="main">
+  <header class="header">
+    <div>
+      <h1>Welcome back, <span id="owner">Builder</span> 👋</h1>
+      <p class="company"><span id="company">Your Company</span></p>
+    </div>
+    <div class="regDate">Registered: <span id="date">-</span></div>
+  </header>
+
+  <section id="dashboard" class="pageSection">
+    <div class="page-title">
+      <h2>Overview</h2>
+      <p>Here's what's happening across your construction workspace.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Total projects</h3><div class="value blue" id="projectTotal">0</div></div>
+      <div class="card"><h3>Total workers</h3><div class="value" id="workerTotal">0</div></div>
+      <div class="card"><h3>Materials</h3><div class="value" id="materialTotal">0</div></div>
+      <div class="card"><h3>Available balance</h3><div class="value gold" id="balanceTotal">₹0</div></div>
+    </div>
+    <div class="grid-two">
+      <div class="section">
+        <h2>Project snapshot</h2>
+        <p class="mini-note" id="projectSnapshot">No projects have been added yet.</p>
+      </div>
+      <div class="section">
+        <h2>Financial snapshot</h2>
+        <p class="mini-note" id="financeSnapshot">Set a budget to begin tracking finances.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="pageSection section" style="display:none">
+    <h2>Project Management</h2>
+    <div class="form">
+      <input id="projectName" placeholder="Project name">
+      <input id="projectLocation" placeholder="Location">
+      <select id="projectStatus"><option>Planning</option><option>Active</option><option>Completed</option></select>
+      <input id="projectBudget" type="number" min="0" placeholder="Budget (₹)">
+      <input id="projectDeadline" type="date">
+      <input id="projectWorkers" type="number" min="0" placeholder="Workers assigned">
+      <input id="projectProgress" type="number" min="0" max="100" placeholder="Progress %">
+      <button class="btn" id="projectSaveBtn" onclick="saveProject()">Add project</button>
+      <button class="btn cancel" id="projectCancelBtn" style="display:none" onclick="cancelProjectEdit()">Cancel</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Name</th><th>Location</th><th>Status</th><th>Progress</th><th>Actions</th></tr></thead>
+      <tbody id="projectsTable"></tbody>
+    </table></div>
+  </section>
+
+  <section id="workers" class="pageSection section" style="display:none">
+    <h2>Worker Management</h2>
+    <div class="form">
+      <input id="workerName" placeholder="Worker name">
+      <input id="workerRole" placeholder="Role">
+      <input id="workerPhone" placeholder="Phone">
+      <select id="workerStatus"><option>Working</option><option>Leave</option></select>
+      <button class="btn" id="workerSaveBtn" onclick="saveWorker()">Add worker</button>
+      <button class="btn cancel" id="workerCancelBtn" style="display:none" onclick="cancelWorkerEdit()">Cancel</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="workersTable"></tbody>
+    </table></div>
+  </section>
+
+  <section id="materials" class="pageSection section" style="display:none">
+    <h2>Material Inventory</h2>
+    <div class="form">
+      <input id="materialName" placeholder="Material name">
+      <input id="materialQuantity" placeholder="Quantity">
+      <input id="materialUnit" placeholder="Unit">
+      <select id="materialStatus"><option>Available</option><option>Low Stock</option><option>Ordered</option></select>
+      <button class="btn" id="materialSaveBtn" onclick="saveMaterial()">Add material</button>
+      <button class="btn cancel" id="materialCancelBtn" style="display:none" onclick="cancelMaterialEdit()">Cancel</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Material</th><th>Quantity</th><th>Unit</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="materialsTable"></tbody>
+    </table></div>
+  </section>
+
+  <section id="finance" class="pageSection section" style="display:none">
+    <h2>Finance Management</h2>
+    <div class="form">
+      <input id="financeBudget" type="number" min="0" placeholder="Set total budget (₹)">
+      <button class="btn" onclick="updateBudget()">Update budget</button>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Total budget</h3><div class="value" id="financeTotal">₹0</div></div>
+      <div class="card"><h3>Total spent</h3><div class="value" id="financeSpent">₹0</div></div>
+      <div class="card"><h3>Remaining</h3><div class="value green" id="financeRemaining">₹0</div></div>
+    </div>
+    <h2 style="margin-top:25px">Expenses</h2>
+    <div class="form">
+      <input id="expenseName" placeholder="Expense name">
+      <input id="expenseAmount" type="number" min="0" placeholder="Amount (₹)">
+      <button class="btn" id="expenseSaveBtn" onclick="saveExpense()">Add expense</button>
+      <button class="btn cancel" id="expenseCancelBtn" style="display:none" onclick="cancelExpenseEdit()">Cancel</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Expense</th><th>Amount</th><th>Actions</th></tr></thead>
+      <tbody id="expenseTable"></tbody>
+    </table></div>
+  </section>
+
+  <section id="safety" class="pageSection section" style="display:none">
+    <h2>Safety Checklist</h2>
+    <p class="mini-note" style="margin-bottom:18px">Track essential site safety checks and completion status.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Safety task</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="safetyTable"></tbody>
+    </table></div>
+  </section>
+
+  <section id="reports" class="pageSection section" style="display:none">
+    <h2>Reports & Exports</h2>
+    <p class="mini-note">Generate a summary of your company's construction data.</p>
+    <div class="form" style="margin-top:20px">
+      <button class="btn" onclick="generateReport()">Download text report</button>
+      <button class="btn" onclick="downloadImageReport()">Download image report</button>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="detailsModal">
+  <div class="modal-box">
+    <h2>Project Details</h2>
+    <div id="projectDetails"></div>
+    <button class="btn" onclick="closeDetails()">Close</button>
+  </div>
+</div>
+
+<div id="reportCard" style="display:none;position:absolute;left:-99999px;top:0">
+  <div class="report-page">
+    <div class="report-header"><h1>🏗 BuildWise AI</h1><p>Construction Management Report</p></div>
+    <div class="report-company">
+      <h2 id="rCompany"></h2><p id="rOwner"></p><p id="rDate"></p>
+    </div>
+    <div class="report-grid">
+      <div class="report-box"><h3>Projects</h3><span id="rProjects">0</span></div>
+      <div class="report-box"><h3>Workers</h3><span id="rWorkers">0</span></div>
+      <div class="report-box"><h3>Materials</h3><span id="rMaterials">0</span></div>
+      <div class="report-box"><h3>Budget</h3><span id="rBudget">₹0</span></div>
+    </div>
+    <canvas id="budgetChart" width="700" height="350" style="margin-top:25px"></canvas>
+    <div class="report-footer">Report ID: <span id="reportID"></span><br>Generated by BuildWise AI</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const read = (key,fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+};
+
+const currentCompany = read("currentCompany",null);
+if (!currentCompany) location.replace("index.html");
+
+const COMPANY_ID = currentCompany.companyID;
+const K = name => COMPANY_ID + "_" + name;
+
+$("company").textContent = currentCompany.company || "Your Company";
+$("owner").textContent = currentCompany.owner || "Builder";
+$("date").textContent = currentCompany.registeredOn || "-";
+
+let projects = read(K("projects"),[]);
+let workers = read(K("workers"),[]);
+let materials = read(K("materials"),[]);
+let expenses = read(K("expenses"),[]);
+let budget = Number(localStorage.getItem(K("budget"))) || 0;
+let safety = read(K("safety"),[
+  {id:"helmet",task:"Helmet Inspection",status:"Pending"},
+  {id:"equipment",task:"Equipment Check",status:"Pending"},
+  {id:"training",task:"Emergency Training",status:"Pending"}
+]);
+
+let editProjectIndex=-1,editWorkerIndex=-1,editMaterialIndex=-1,editExpenseIndex=-1;
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g,c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function money(value) {
+  return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
+
+function toast(message) {
+  const el=$("toast");
+  el.textContent=message;
+  el.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>el.classList.remove("show"),3200);
+}
+
+/* MAILERSEND EMAIL NOTIFICATIONS */
+async function notifyOwnerByEmail(eventTitle,details) {
+  const recipient=currentCompany.email;
+  if (!recipient) {
+    console.warn("Company owner email not found.");
+    return;
+  }
+
+  try {
+    const response=await fetch("/api/send-notification",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        recipient,
+        eventTitle,
+        details:`Company: ${currentCompany.company}\nOwner: ${currentCompany.owner}\n${details}\nUpdated: ${new Date().toLocaleString()}`
+      })
+    });
+
+    const result=await response.json();
+    if (!response.ok) throw new Error(result.message || "Email failed");
+    console.log("BuildWise notification sent:",eventTitle);
+  } catch(error) {
+    console.error("Email notification failed:",error);
+    toast("Update saved, but email notification failed.");
+  }
+}
+
+function show(id) {
+  document.querySelectorAll(".pageSection").forEach(section=>section.style.display="none");
+  $(id).style.display="block";
+  document.querySelectorAll(".menu button").forEach(button=>button.classList.remove("active"));
+  document.querySelector(`[data-section="${id}"]`)?.classList.add("active");
+  if(id==="dashboard") updateDashboard();
+}
+
+function badge(status) {
+  const cls=String(status).replace(/\s+/g,"");
+  return `<span class="badge ${escapeHtml(cls)}">${escapeHtml(status)}</span>`;
+}
+
+function save() {
+  localStorage.setItem(K("projects"),JSON.stringify(projects));
+  localStorage.setItem(K("workers"),JSON.stringify(workers));
+  localStorage.setItem(K("materials"),JSON.stringify(materials));
+  localStorage.setItem(K("expenses"),JSON.stringify(expenses));
+  localStorage.setItem(K("budget"),String(budget));
+  localStorage.setItem(K("safety"),JSON.stringify(safety));
+}
+
+/* PROJECTS */
+function saveProject() {
+  const name=$("projectName").value.trim();
+  if(!name){alert("Enter project name.");return;}
+
+  const project={
+    name,
+    location:$("projectLocation").value.trim(),
+    status:$("projectStatus").value,
+    budget:Number($("projectBudget").value)||0,
+    deadline:$("projectDeadline").value,
+    workers:Number($("projectWorkers").value)||0,
+    progress:Math.min(100,Math.max(0,Number($("projectProgress").value)||0))
+  };
+
+  const isNew=editProjectIndex===-1;
+  if(isNew) projects.push(project);
+  else projects[editProjectIndex]=project;
+
+  save();
+  displayProjects();
+  clearProjectForm();
+  updateDashboard();
+  toast(isNew?"Project added.":"Project updated.");
+  notifyOwnerByEmail(isNew?"New project added":"Project updated",
+    `Project: ${project.name}\nLocation: ${project.location}\nStatus: ${project.status}\nProgress: ${project.progress}%`);
+}
+
+function displayProjects() {
+  $("projectsTable").innerHTML=projects.length?projects.map((p,i)=>`
+    <tr>
+      <td>${escapeHtml(p.name)}</td>
+      <td>${escapeHtml(p.location)}</td>
+      <td>${badge(p.status)}</td>
+      <td><div class="progressBar"><span style="width:${Math.min(100,Math.max(0,Number(p.progress)||0))}%"></span></div>${Number(p.progress)||0}%</td>
+      <td>
+        <button class="action view" onclick="viewProject(${i})">View</button>
+        <button class="action edit" onclick="editProject(${i})">Edit</button>
+        <button class="action delete" onclick="deleteProject(${i})">Delete</button>
+      </td>
+    </tr>`).join(""):'<tr class="empty-row"><td colspan="5">No projects added yet.</td></tr>';
+  $("projectTotal").textContent=projects.length;
+}
+
+function editProject(i) {
+  const p=projects[i];
+  $("projectName").value=p.name;
+  $("projectLocation").value=p.location;
+  $("projectStatus").value=p.status;
+  $("projectBudget").value=p.budget;
+  $("projectDeadline").value=p.deadline;
+  $("projectWorkers").value=p.workers;
+  $("projectProgress").value=p.progress;
+  editProjectIndex=i;
+  $("projectSaveBtn").textContent="Update project";
+  $("projectCancelBtn").style.display="inline-block";
+  show("projects");
+  $("projects").scrollIntoView({behavior:"smooth"});
+}
+
+function cancelProjectEdit() {
+  editProjectIndex=-1;
+  $("projectSaveBtn").textContent="Add project";
+  $("projectCancelBtn").style.display="none";
+  clearProjectForm();
+}
+
+function clearProjectForm() {
+  ["projectName","projectLocation","projectBudget","projectDeadline","projectWorkers","projectProgress"].forEach(id=>$(id).value="");
+  $("projectStatus").value="Planning";
+}
+
+function deleteProject(i) {
+  if(!confirm("Delete this project?"))return;
+  const name=projects[i].name;
+  projects.splice(i,1);
+  if(editProjectIndex===i)cancelProjectEdit();
+  save();displayProjects();updateDashboard();
+  toast("Project deleted.");
+  notifyOwnerByEmail("Project deleted",`Project removed: ${name}`);
+}
+
+function viewProject(i) {
+  const p=projects[i];
+  $("projectDetails").innerHTML=`
+    <p><b>Name:</b> ${escapeHtml(p.name)}</p>
+    <p><b>Location:</b> ${escapeHtml(p.location)}</p>
+    <p><b>Status:</b> ${escapeHtml(p.status)}</p>
+    <p><b>Budget:</b> ${money(p.budget)}</p>
+    <p><b>Deadline:</b> ${escapeHtml(p.deadline||"-")}</p>
+    <p><b>Workers assigned:</b> ${Number(p.workers)||0}</p>
+    <p><b>Progress:</b> ${Number(p.progress)||0}%</p>`;
+  $("detailsModal").style.display="flex";
+}
+
+function closeDetails(){$("detailsModal").style.display="none";}
+
+/* WORKERS */
+function saveWorker() {
+  const name=$("workerName").value.trim();
+  if(!name){alert("Enter worker name.");return;}
+  const worker={name,role:$("workerRole").value.trim(),phone:$("workerPhone").value.trim(),status:$("workerStatus").value};
+  const isNew=editWorkerIndex===-1;
+  if(isNew)workers.push(worker);else workers[editWorkerIndex]=worker;
+  save();displayWorkers();clearWorkerForm();updateDashboard();
+  toast(isNew?"Worker added.":"Worker updated.");
+  notifyOwnerByEmail(isNew?"New worker added":"Worker updated",
+    `Worker: ${worker.name}\nRole: ${worker.role}\nStatus: ${worker.status}`);
+}
+
+function displayWorkers() {
+  $("workersTable").innerHTML=workers.length?workers.map((w,i)=>`
+    <tr><td>${escapeHtml(w.name)}</td><td>${escapeHtml(w.role)}</td><td>${escapeHtml(w.phone)}</td><td>${badge(w.status)}</td>
+    <td><button class="action edit" onclick="editWorker(${i})">Edit</button><button class="action delete" onclick="deleteWorker(${i})">Delete</button></td></tr>
+  `).join(""):'<tr class="empty-row"><td colspan="5">No workers added yet.</td></tr>';
+  $("workerTotal").textContent=workers.length;
+}
+
+function editWorker(i) {
+  const w=workers[i];
+  $("workerName").value=w.name;$("workerRole").value=w.role;$("workerPhone").value=w.phone;$("workerStatus").value=w.status;
+  editWorkerIndex=i;$("workerSaveBtn").textContent="Update worker";$("workerCancelBtn").style.display="inline-block";show("workers");
+}
+function cancelWorkerEdit() {
+  editWorkerIndex=-1;$("workerSaveBtn").textContent="Add worker";$("workerCancelBtn").style.display="none";clearWorkerForm();
+}
+function clearWorkerForm() {
+  ["workerName","workerRole","workerPhone"].forEach(id=>$(id).value="");$("workerStatus").value="Working";
+}
+function deleteWorker(i) {
+  if(!confirm("Delete this worker?"))return;
+  const name=workers[i].name;workers.splice(i,1);
+  if(editWorkerIndex===i)cancelWorkerEdit();
+  save();displayWorkers();updateDashboard();toast("Worker deleted.");
+  notifyOwnerByEmail("Worker deleted",`Worker removed: ${name}`);
+}
+
+/* MATERIALS */
+function saveMaterial() {
+  const name=$("materialName").value.trim();
+  if(!name){alert("Enter material name.");return;}
+  const material={name,quantity:$("materialQuantity").value.trim(),unit:$("materialUnit").value.trim(),status:$("materialStatus").value};
+  const isNew=editMaterialIndex===-1;
+  if(isNew)materials.push(material);else materials[editMaterialIndex]=material;
+  save();displayMaterials();clearMaterialForm();updateDashboard();
+  toast(isNew?"Material added.":"Material updated.");
+  notifyOwnerByEmail(isNew?"Material added":"Material updated",
+    `Material: ${material.name}\nQuantity: ${material.quantity} ${material.unit}\nStatus: ${material.status}`);
+}
+
+function displayMaterials() {
+  $("materialsTable").innerHTML=materials.length?materials.map((m,i)=>`
+    <tr><td>${escapeHtml(m.name)}</td><td>${escapeHtml(m.quantity)}</td><td>${escapeHtml(m.unit)}</td><td>${badge(m.status)}</td>
+    <td><button class="action edit" onclick="editMaterial(${i})">Edit</button><button class="action delete" onclick="deleteMaterial(${i})">Delete</button></td></tr>
+  `).join(""):'<tr class="empty-row"><td colspan="5">No materials added yet.</td></tr>';
+  $("materialTotal").textContent=materials.length;
+}
+
+function editMaterial(i) {
+  const m=materials[i];
+  $("materialName").value=m.name;$("materialQuantity").value=m.quantity;$("materialUnit").value=m.unit;$("materialStatus").value=m.status;
+  editMaterialIndex=i;$("materialSaveBtn").textContent="Update material";$("materialCancelBtn").style.display="inline-block";show("materials");
+}
+function cancelMaterialEdit() {
+  editMaterialIndex=-1;$("materialSaveBtn").textContent="Add material";$("materialCancelBtn").style.display="none";clearMaterialForm();
+}
+function clearMaterialForm() {
+  ["materialName","materialQuantity","materialUnit"].forEach(id=>$(id).value="");$("materialStatus").value="Available";
+}
+function deleteMaterial(i) {
+  if(!confirm("Delete this material?"))return;
+  const name=materials[i].name;materials.splice(i,1);
+  if(editMaterialIndex===i)cancelMaterialEdit();
+  save();displayMaterials();updateDashboard();toast("Material deleted.");
+  notifyOwnerByEmail("Material deleted",`Material removed: ${name}`);
+}
+
+/* FINANCE */
+function updateBudget() {
+  const raw=$("financeBudget").value;
+  const val=Number(raw);
+  if(raw===""||!Number.isFinite(val)||val<0){alert("Enter a valid budget.");return;}
+  budget=val;$("financeBudget").value="";
+  save();updateFinance();updateDashboard();toast("Budget updated.");
+  notifyOwnerByEmail("Project budget updated",`New total budget: ${money(budget)}`);
+}
+
+function saveExpense() {
+  const name=$("expenseName").value.trim();
+  const amount=Number($("expenseAmount").value);
+  if(!name||!Number.isFinite(amount)||amount<=0){alert("Enter a valid expense name and amount.");return;}
+  const expense={name,amount};
+  const isNew=editExpenseIndex===-1;
+  if(isNew)expenses.push(expense);else expenses[editExpenseIndex]=expense;
+  save();updateFinance();clearExpenseForm();updateDashboard();
+  toast(isNew?"Expense added.":"Expense updated.");
+  notifyOwnerByEmail(isNew?"New expense added":"Expense updated",`Expense: ${name}\nAmount: ${money(amount)}`);
+}
+
+function editExpense(i) {
+  const e=expenses[i];$("expenseName").value=e.name;$("expenseAmount").value=e.amount;
+  editExpenseIndex=i;$("expenseSaveBtn").textContent="Update expense";$("expenseCancelBtn").style.display="inline-block";show("finance");
+}
+function cancelExpenseEdit() {
+  editExpenseIndex=-1;$("expenseSaveBtn").textContent="Add expense";$("expenseCancelBtn").style.display="none";clearExpenseForm();
+}
+function clearExpenseForm() {$("expenseName").value="";$("expenseAmount").value="";}
+function deleteExpense(i) {
+  if(!confirm("Delete this expense?"))return;
+  const expense=expenses[i];expenses.splice(i,1);
+  if(editExpenseIndex===i)cancelExpenseEdit();
+  save();updateFinance();updateDashboard();toast("Expense deleted.");
+  notifyOwnerByEmail("Expense deleted",`Deleted expense: ${expense.name}\nAmount: ${money(expense.amount)}`);
+}
+
+function updateFinance() {
+  const spent=expenses.reduce((sum,e)=>sum+(Number(e.amount)||0),0);
+  $("expenseTable").innerHTML=expenses.length?expenses.map((e,i)=>`
+    <tr><td>${escapeHtml(e.name)}</td><td>${money(e.amount)}</td>
+    <td><button class="action edit" onclick="editExpense(${i})">Edit</button><button class="action delete" onclick="deleteExpense(${i})">Delete</button></td></tr>
+  `).join(""):'<tr class="empty-row"><td colspan="3">No expenses added yet.</td></tr>';
+  $("financeTotal").textContent=money(budget);
+  $("financeSpent").textContent=money(spent);
+  $("financeRemaining").textContent=money(budget-spent);
+  $("balanceTotal").textContent=money(budget-spent);
+}
+
+/* SAFETY */
+function displaySafety() {
+  $("safetyTable").innerHTML=safety.map(item=>`
+    <tr><td>${escapeHtml(item.task)}</td><td>${badge(item.status)}</td>
+    <td><button class="btn" onclick="toggleSafety('${escapeHtml(item.id)}')">${item.status==="Completed"?"Reset":"Complete"}</button></td></tr>
+  `).join("");
+}
+function toggleSafety(id) {
+  const item=safety.find(s=>s.id===id);
+  if(!item)return;
+  item.status=item.status==="Completed"?"Pending":"Completed";
+  save();displaySafety();toast("Safety checklist updated.");
+  notifyOwnerByEmail("Safety task updated",`${item.task}: ${item.status}`);
+}
+
+/* DASHBOARD */
+function updateDashboard() {
+  const spent=expenses.reduce((sum,e)=>sum+(Number(e.amount)||0),0);
+  $("projectSnapshot").textContent=projects.length
+    ? `${projects.filter(p=>p.status==="Active").length} active · ${projects.filter(p=>p.status==="Planning").length} planning · ${projects.filter(p=>p.status==="Completed").length} completed`
+    : "No projects have been added yet.";
+  $("financeSnapshot").textContent=`Budget: ${money(budget)} · Spent: ${money(spent)} · Remaining: ${money(budget-spent)}`;
+}
+
+/* REPORTS */
+function generateReport() {
+  const spent=expenses.reduce((sum,e)=>sum+(Number(e.amount)||0),0);
+  const report=`BUILDWISE AI - CONSTRUCTION REPORT
+Company: ${currentCompany.company}
+Owner: ${currentCompany.owner}
+Generated: ${new Date().toLocaleString()}
+
+PROJECTS: ${projects.length}
+WORKERS: ${workers.length}
+MATERIALS: ${materials.length}
+
+Budget: ${money(budget)}
+Spent: ${money(spent)}
+Remaining: ${money(budget-spent)}
+
+--- PROJECTS ---
+${projects.map(p=>`${p.name} | ${p.location} | ${p.status} | ${p.progress}%`).join("\n")||"None"}
+
+--- WORKERS ---
+${workers.map(w=>`${w.name} | ${w.role} | ${w.status}`).join("\n")||"None"}
+
+--- MATERIALS ---
+${materials.map(m=>`${m.name} | ${m.quantity} ${m.unit} | ${m.status}`).join("\n")||"None"}
+
+--- EXPENSES ---
+${expenses.map(e=>`${e.name} | ${money(e.amount)}`).join("\n")||"None"}
+
+--- SAFETY ---
+${safety.map(s=>`${s.task}: ${s.status}`).join("\n")}
+`;
+  const blob=new Blob([report],{type:"text/plain"});
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(blob);
+  link.download=(currentCompany.company||"BuildWise").replace(/\s+/g,"_")+"_Report.txt";
+  link.click();URL.revokeObjectURL(link.href);
+}
+
+function drawBudgetPie(spent,remaining) {
+  const canvas=$("budgetChart"),ctx=canvas.getContext("2d");
+  ctx.clearRect(0,0,700,350);
+  const total=spent+remaining||1;
+  const values=[spent/total,remaining/total];
+  const colors=["#2563eb","#16a34a"];
+  let start=-Math.PI/2;
+  values.forEach((value,i)=>{
+    ctx.beginPath();ctx.moveTo(170,170);
+    ctx.arc(170,170,120,start,start+value*Math.PI*2);
+    ctx.closePath();ctx.fillStyle=colors[i];ctx.fill();
+    start+=value*Math.PI*2;
+  });
+  ctx.fillStyle="#17243a";ctx.font="bold 24px Arial";ctx.fillText("Budget Analysis",350,80);
+  ctx.font="18px Arial";
+  ctx.fillStyle="#2563eb";ctx.fillRect(350,120,22,22);
+  ctx.fillStyle="#17243a";ctx.fillText("Spent",390,138);
+  ctx.fillStyle="#16a34a";ctx.fillRect(350,170,22,22);
+  ctx.fillStyle="#17243a";ctx.fillText("Remaining",390,188);
+  ctx.font="16px Arial";ctx.fillText(money(spent),390,225);ctx.fillText(money(remaining),390,255);
+}
+
+async function downloadImageReport() {
+  const report=$("reportCard");
+  report.style.display="block";
+  $("rCompany").textContent=currentCompany.company;
+  $("rOwner").textContent="Owner: "+currentCompany.owner;
+  $("rDate").textContent=new Date().toLocaleString();
+  $("rProjects").textContent=projects.length;
+  $("rWorkers").textContent=workers.length;
+  $("rMaterials").textContent=materials.length;
+  $("rBudget").textContent=money(budget);
+  $("reportID").textContent="BW-"+Date.now();
+  const spent=expenses.reduce((sum,e)=>sum+(Number(e.amount)||0),0);
+  drawBudgetPie(spent,budget-spent);
+  try {
+    const canvas=await html2canvas(report,{scale:2,backgroundColor:"#ffffff"});
+    const link=document.createElement("a");
+    link.download=(currentCompany.company||"BuildWise").replace(/\s+/g,"_")+"_Report.png";
+    link.href=canvas.toDataURL("image/png");link.click();
+  } catch(error) {
+    console.error(error);alert("Could not generate image report. Please try again.");
+  } finally {
+    report.style.display="none";
+  }
+}
+
+/* SESSION */
+function logout() {
+  localStorage.removeItem("currentCompany");
+  location.href="index.html";
+}
+
+/* INITIAL LOAD */
+show("dashboard");
+displayProjects();
+displayWorkers();
+displayMaterials();
+updateFinance();
+displaySafety();
+updateDashboard();
+</script>
+</body>
+</html>
