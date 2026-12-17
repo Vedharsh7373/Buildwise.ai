@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,7 +33,83 @@ table{width:100%;border-collapse:collapse;min-width:620px}th{background:#1b2a40;
 @media(max-width:1050px){.sidebar{width:220px}.main{margin-left:220px;width:calc(100% - 220px);padding:24px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){body{display:block}.sidebar{width:100%;height:auto;position:fixed;inset:0 0 auto;padding:9px 10px;flex-direction:row;align-items:center;gap:10px;border-right:0;border-bottom:1px solid var(--line)}.logo{font-size:0;margin:0 4px}.logo:before{content:"BW";font-size:16px;color:var(--accent);font-weight:900}.sidebar:after{display:none}.menu{flex:1;min-width:0;display:flex;flex-direction:row;overflow-x:auto;gap:4px}.menu button{width:auto;flex:0 0 auto;padding:10px 11px;justify-content:center}.menu button span.label{display:none}.menu button span:first-child{font-size:18px}.logout{width:auto;flex:0 0 auto;padding:10px 12px;font-size:12px}.main{margin:64px 0 0;width:100%;padding:17px 14px 35px}.header{padding:17px;border-radius:14px}.header h1{font-size:19px}.dashboard-intro{margin-top:23px}.dashboard-intro h2{font-size:22px}.cards{gap:10px;margin-top:17px}.card{padding:16px;border-radius:13px}.value{font-size:26px}.section{padding:17px;margin-top:15px;border-radius:14px}.form{flex-direction:column;align-items:stretch}.form input,.form select,.form .btn{width:100%;flex:1 1 auto}.section h2{font-size:18px}}
 @media(max-width:420px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card h3{font-size:10px}.value{font-size:23px}.regDate{font-size:10px}}
+
+/* LIGHT MODE */
+body[data-theme="light"]{background:#f3f6fb;color:#172033}
+body[data-theme="light"] .sidebar{background:rgba(255,255,255,.96);border-color:#dce3ed}
+body[data-theme="light"] .logo{color:#172033}
+body[data-theme="light"] .menu button{color:#526176}
+body[data-theme="light"] .menu button:hover{background:#edf3fa;color:#172033}
+body[data-theme="light"] .menu button.active{background:#e5f0ff;border-color:#bfd8f5;color:#174b80;box-shadow:inset 3px 0 #287ac0}
+body[data-theme="light"] .header,body[data-theme="light"] .section,body[data-theme="light"] .card{background:#fff;border-color:#dce3ed;box-shadow:0 8px 24px #1e293b0d}
+body[data-theme="light"] .header h1,body[data-theme="light"] .dashboard-intro h2,body[data-theme="light"] .section h2,body[data-theme="light"] .value{color:#172033}
+body[data-theme="light"] .company,body[data-theme="light"] .dashboard-intro p,body[data-theme="light"] .section p,body[data-theme="light"] .card h3{color:#64748b}
+body[data-theme="light"] .regDate{background:#f4f7fb;border-color:#dce3ed;color:#526176}
+body[data-theme="light"] .form input,body[data-theme="light"] .form select{background:#f8fafc;color:#172033;border-color:#d4deea}
+body[data-theme="light"] .form input::placeholder{color:#8491a3}
+body[data-theme="light"] .form select option{background:#fff;color:#172033}
+body[data-theme="light"] th{background:#edf3fa;color:#42536a}
+body[data-theme="light"] td{color:#334155;border-color:#e5eaf1}
+body[data-theme="light"] tr:hover td{background:#f6f9fd}
+body[data-theme="light"] .modal-box{background:#fff;color:#172033;border-color:#dce3ed}
+body[data-theme="light"] .modal-box p{color:#475569}
+body[data-theme="light"] .btn.cancel{background:#eef2f7;color:#475569;border-color:#d5deea}
+body[data-theme="light"] .progressBar{background:#e2e8f0}
+body[data-theme="light"] .empty-row td{color:#718096}
+.theme-toggle{background:#17243a;border:1px solid #344761;color:#e7eef8;padding:10px 13px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:700;white-space:nowrap}
+.theme-toggle:hover{filter:brightness(1.12)}
+body[data-theme="light"] .theme-toggle{background:#edf3fa;color:#26364b;border-color:#d4deea}
+.payment-summary{margin:18px 0}
+.payment-summary .card{min-width:0}
+.payment-form-note{width:100%;color:var(--muted);font-size:12px}
+
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    /* MELT THEME TRANSITION */
+.theme-melt {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: none;
+    clip-path: inset(0 0 100% 0 round 0 0 50% 50%);
+    will-change: clip-path;
+}
+
+.theme-melt.light {
+    background: radial-gradient(ellipse at 75% -10%, #e4edfa 0, transparent 38%), #f3f6fb;
+}
+
+.theme-melt.dark {
+    background: radial-gradient(ellipse at 75% -10%, #17294a 0, transparent 38%), #080d18;
+}
+
+.theme-melt.animate {
+    animation: meltDown 950ms cubic-bezier(.65,0,.25,1) forwards;
+}
+
+@keyframes meltDown {
+    0% {
+        clip-path: inset(0 0 100% 0 round 0 0 50% 50%);
+    }
+    35% {
+        clip-path: inset(0 0 65% 0 round 0 0 45% 45%);
+    }
+    65% {
+        clip-path: inset(0 0 25% 0 round 0 0 35% 35%);
+    }
+    85% {
+        clip-path: inset(0 0 5% 0 round 0 0 15% 15%);
+    }
+    100% {
+        clip-path: inset(0 0 0 0 round 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-melt.animate {
+        animation-duration: 1ms;
+    }
+}
 </style>
 </head>
 
@@ -47,8 +122,8 @@ table{width:100%;border-collapse:collapse;min-width:620px}th{background:#1b2a40;
         <button data-section="projects" onclick="show('projects')"><span>🏗️</span><span class="label">Projects</span></button>
         <button data-section="workers" onclick="show('workers')"><span>👷</span><span class="label">Workers</span></button>
         <button data-section="materials" onclick="show('materials')"><span>🧱</span><span class="label">Materials</span></button>
-        <button data-section="finance" onclick="show('finance')"><span>💰</span><span class="label">Finance</span></button>
-        <button data-section="safety" onclick="show('safety')"><span>⚠️</span><span class="label">Safety</span></button>
+        <button data-section="tasks" onclick="show('tasks')"><span>✅</span><span class="label">Tasks</span></button>
+        <button data-section="payments" onclick="show('payments')"><span>💳</span><span class="label">Worker Payments</span></button>
         <button data-section="reports" onclick="show('reports')"><span>📄</span><span class="label">Reports</span></button>
     </div>
     <button class="logout" onclick="logout()">🚪 Logout</button>
@@ -60,30 +135,35 @@ table{width:100%;border-collapse:collapse;min-width:620px}th{background:#1b2a40;
             <h1>Welcome, <span id="owner">Builder</span></h1>
             <p class="company">Company: <span id="company">Your Company</span></p>
         </div>
-        <div class="regDate">Registered: <span id="date">-</span></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <div class="regDate">Registered: <span id="date">-</span></div>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" type="button">☀️ Light mode</button>
+        </div>
     </div>
 
+    <!-- DASHBOARD -->
     <div id="dashboard" class="pageSection">
         <div class="dashboard-intro">
             <div class="eyebrow">Workspace overview</div>
             <h2>Your construction command centre</h2>
-            <p>Track projects, people, resources and budgets from one place.</p>
+            <p>Track projects, people, resources and daily work from one place.</p>
         </div>
         <div class="cards">
             <div class="card"><h3>Projects</h3><div class="value" id="projectTotal">0</div></div>
             <div class="card"><h3>Workers</h3><div class="value" id="workerTotal">0</div></div>
             <div class="card"><h3>Materials</h3><div class="value" id="materialTotal">0</div></div>
-            <div class="card"><h3>Balance</h3><div class="value gold" id="balanceTotal">₹0</div></div>
+            <div class="card"><h3>Open Tasks</h3><div class="value gold" id="openTaskTotal">0</div></div>
+            <div class="card"><h3>Outstanding Pay</h3><div class="value gold" id="dashboardOutstanding">₹0</div></div>
         </div>
     </div>
 
+    <!-- PROJECTS -->
     <div id="projects" class="section pageSection" style="display:none">
         <h2>Project Management</h2>
         <div class="form">
             <input id="projectName" placeholder="Project Name">
             <input id="projectLocation" placeholder="Location">
             <select id="projectStatus"><option>Planning</option><option>Active</option><option>Completed</option></select>
-            <input id="projectBudget" type="number" placeholder="Budget (₹)">
             <input id="projectDeadline" type="date">
             <input id="projectWorkers" type="number" placeholder="Workers assigned">
             <input id="projectProgress" type="number" min="0" max="100" placeholder="Progress %">
@@ -96,6 +176,7 @@ table{width:100%;border-collapse:collapse;min-width:620px}th{background:#1b2a40;
         </table>
     </div>
 
+    <!-- WORKERS -->
     <div id="workers" class="section pageSection" style="display:none">
         <h2>Worker Management</h2>
         <div class="form">
@@ -112,6 +193,7 @@ table{width:100%;border-collapse:collapse;min-width:620px}th{background:#1b2a40;
         </table>
     </div>
 
+    <!-- MATERIALS -->
     <div id="materials" class="section pageSection" style="display:none">
         <h2>Material Inventory</h2>
         <div class="form">
@@ -128,38 +210,63 @@ table{width:100%;border-collapse:collapse;min-width:620px}th{background:#1b2a40;
         </table>
     </div>
 
-    <div id="finance" class="section pageSection" style="display:none">
-        <h2>Finance Management</h2>
+    <!-- TASK MANAGEMENT -->
+    <div id="tasks" class="section pageSection" style="display:none">
+        <h2>Task Management</h2>
+        <p>Assign work, set deadlines and monitor progress across your construction projects.</p>
         <div class="form">
-            <input id="financeBudget" type="number" placeholder="Set Total Budget (₹)">
-            <button class="btn" onclick="updateBudget()">Update Budget</button>
-        </div>
-        <div class="form">
-            <input id="expenseName" placeholder="Expense Name">
-            <input id="expenseAmount" type="number" placeholder="Amount (₹)">
-            <button class="btn" id="expenseSaveBtn" onclick="saveExpense()">Add Expense</button>
-            <button class="btn cancel" id="expenseCancelBtn" style="display:none" onclick="cancelExpenseEdit()">Cancel</button>
+            <input id="taskName" placeholder="Task name">
+            <select id="taskWorker"><option value="">Assign to worker</option></select>
+            <input id="taskDeadline" type="date">
+            <select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select>
+            <select id="taskStatus"><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+            <button class="btn" id="taskSaveBtn" onclick="saveTask()">Add Task</button>
+            <button class="btn cancel" id="taskCancelBtn" style="display:none" onclick="cancelTaskEdit()">Cancel</button>
         </div>
         <div class="cards">
-            <div class="card"><h3>Total Budget</h3><div class="value" id="financeTotal">₹0</div></div>
-            <div class="card"><h3>Total Spent</h3><div class="value" id="financeSpent">₹0</div></div>
-            <div class="card"><h3>Remaining</h3><div class="value gold" id="financeRemaining">₹0</div></div>
+            <div class="card"><h3>Total Tasks</h3><div class="value" id="taskTotal">0</div></div>
+            <div class="card"><h3>In Progress</h3><div class="value" id="taskInProgress">0</div></div>
+            <div class="card"><h3>Overdue</h3><div class="value gold" id="taskOverdue">0</div></div>
         </div>
-        <br>
         <table>
-            <thead><tr><th>Expense</th><th>Amount</th><th>Actions</th></tr></thead>
-            <tbody id="expenseTable"></tbody>
+            <thead><tr><th>Task</th><th>Assigned To</th><th>Deadline</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="tasksTable"></tbody>
         </table>
     </div>
 
-    <div id="safety" class="section pageSection" style="display:none">
-        <h2>Safety Checklist</h2>
-        <table>
-            <thead><tr><th>Safety Task</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody id="safetyTable"></tbody>
-        </table>
+    <!-- WORKER PAYMENTS -->
+    <div id="payments" class="section pageSection" style="display:none">
+        <h2>Worker Payment Tracking</h2>
+        <p>Enter wages manually, then record one or more payments until the balance is cleared.</p>
+        <div class="form" style="margin-top:18px">
+            <select id="payWorker"><option value="">Select worker</option></select>
+            <input id="payPeriod" placeholder="Work period / description (e.g. Week 1)">
+            <input id="payableAmount" type="number" min="0.01" step="0.01" placeholder="Total amount payable (₹)">
+            <button class="btn" onclick="addPayable()">Add Wage Record</button>
+        </div>
+        <div class="cards payment-summary">
+            <div class="card"><h3>Total Payable</h3><div class="value" id="totalPayable">₹0</div></div>
+            <div class="card"><h3>Total Paid</h3><div class="value" id="totalPaid">₹0</div></div>
+            <div class="card"><h3>Outstanding</h3><div class="value gold" id="totalOutstanding">₹0</div></div>
+        </div>
+        <h2 style="font-size:16px;margin:22px 0 12px">Wage Records</h2>
+        <table><thead><tr><th>Worker</th><th>Period</th><th>Payable</th><th>Paid</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody id="wageRecordsTable"></tbody></table>
+        <div id="recordPaymentPanel" class="section" style="display:none;margin-top:22px;padding:18px">
+            <h2 style="font-size:17px">Record a Payment</h2>
+            <p id="paymentTargetText"></p>
+            <div class="form" style="margin-top:14px;margin-bottom:0">
+                <input id="paymentAmount" type="number" min="0.01" step="0.01" placeholder="Payment amount (₹)">
+                <input id="paymentDate" type="date">
+                <select id="paymentMethod"><option>UPI</option><option>Cash</option><option>Bank Transfer</option></select>
+                <button class="btn" onclick="savePayment()">Save Payment</button>
+                <button class="btn cancel" onclick="closePaymentPanel()">Cancel</button>
+            </div>
+        </div>
+        <h2 style="font-size:16px;margin:26px 0 12px">Payment History</h2>
+        <table><thead><tr><th>Date</th><th>Worker</th><th>Period</th><th>Amount</th><th>Method</th></tr></thead><tbody id="paymentHistoryTable"></tbody></table>
     </div>
 
+    <!-- REPORTS -->
     <div id="reports" class="section pageSection" style="display:none">
         <h2>Reports</h2>
         <p>Export a complete summary of your construction data.</p>
@@ -169,6 +276,7 @@ table{width:100%;border-collapse:collapse;min-width:620px}th{background:#1b2a40;
     </div>
 </div>
 
+<!-- PROJECT DETAILS MODAL -->
 <div class="modal" id="detailsModal">
     <div class="modal-box">
         <h2>Project Details</h2>
@@ -178,6 +286,7 @@ table{width:100%;border-collapse:collapse;min-width:620px}th{background:#1b2a40;
     </div>
 </div>
 
+<!-- HIDDEN REPORT CARD -->
 <div id="reportCard" style="display:none;position:absolute;left:-9999px;">
     <div class="report-page">
         <div class="report-header">
@@ -193,10 +302,13 @@ table{width:100%;border-collapse:collapse;min-width:620px}th{background:#1b2a40;
             <div class="report-box"><h3>Projects</h3><span id="rProjects">0</span></div>
             <div class="report-box"><h3>Workers</h3><span id="rWorkers">0</span></div>
             <div class="report-box"><h3>Materials</h3><span id="rMaterials">0</span></div>
-            <div class="report-box"><h3>Budget</h3><span id="rBudget">₹0</span></div>
+            <div class="report-box"><h3>Tasks</h3><span id="rTasks">0</span></div>
         </div>
-        <canvas id="budgetChart" width="700" height="350"></canvas>
-        <div class="report-footer">Report ID: <span id="reportID"></span><br>Generated by BuildWise AI</div>
+        <div class="report-company"><h3>Worker Payments</h3><p id="rPayments"></p></div>
+        <div class="report-footer">
+            Report ID : <span id="reportID"></span><br>
+            Generated by BuildWise AI
+        </div>
     </div>
 </div>
 
@@ -204,7 +316,6 @@ table{width:100%;border-collapse:collapse;min-width:620px}th{background:#1b2a40;
 // ==========================================
 // COMPANY / SESSION
 // ==========================================
-
 const currentCompany = JSON.parse(localStorage.getItem("currentCompany"));
 
 if (!currentCompany) {
@@ -213,10 +324,7 @@ if (!currentCompany) {
 }
 
 const COMPANY_ID = currentCompany.companyID;
-
-function K(name) {
-    return COMPANY_ID + "_" + name;
-}
+function K(name){ return COMPANY_ID + "_" + name; }
 
 document.getElementById("company").textContent = currentCompany.company || "Your Company";
 document.getElementById("owner").textContent = currentCompany.owner || "Builder";
@@ -225,75 +333,91 @@ document.getElementById("date").textContent = currentCompany.registeredOn || "-"
 // ==========================================
 // STATE
 // ==========================================
-
-let projects = JSON.parse(localStorage.getItem(K("projects"))) || [];
-let workers = JSON.parse(localStorage.getItem(K("workers"))) || [];
+let projects  = JSON.parse(localStorage.getItem(K("projects")))  || [];
+let workers   = JSON.parse(localStorage.getItem(K("workers")))   || [];
 let materials = JSON.parse(localStorage.getItem(K("materials"))) || [];
-let expenses = JSON.parse(localStorage.getItem(K("expenses"))) || [];
-let budget = Number(localStorage.getItem(K("budget"))) || 0;
+let tasks     = JSON.parse(localStorage.getItem(K("tasks"))) || [];
+let wageRecords = JSON.parse(localStorage.getItem(K("wageRecords"))) || [];
+let selectedWageId = null;
 
-let safety = JSON.parse(localStorage.getItem(K("safety"))) || [
-    { id: "helmet", task: "Helmet Inspection", status: "Pending" },
-    { id: "equipment", task: "Equipment Check", status: "Pending" },
-    { id: "training", task: "Emergency Training", status: "Pending" }
-];
+let editProjectIndex  = -1;
+let editWorkerIndex    = -1;
+let editMaterialIndex  = -1;
+let editTaskIndex      = -1;
 
-let editProjectIndex = -1;
-let editWorkerIndex = -1;
-let editMaterialIndex = -1;
-let editExpenseIndex = -1;
+// ==========================================
+// THEME
+// ==========================================
+function applyTheme(theme){
+    document.body.setAttribute("data-theme", theme);
+    const btn = document.getElementById("themeToggle");
+    if (btn) btn.textContent = theme === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
+}
+let themeChanging = false;
+
+function toggleTheme() {
+    if (themeChanging) return;
+
+    themeChanging = true;
+
+    const current = document.body.getAttribute("data-theme") || "dark";
+    const next = current === "light" ? "dark" : "light";
+
+    const melt = document.createElement("div");
+    melt.className = `theme-melt ${next}`;
+
+    document.body.appendChild(melt);
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            melt.classList.add("animate");
+        });
+    });
+
+    melt.addEventListener("animationend", () => {
+        localStorage.setItem("buildwise-theme", next);
+        applyTheme(next);
+
+        melt.remove();
+        themeChanging = false;
+    }, { once: true });
+}
 
 // ==========================================
 // NAVIGATION
 // ==========================================
-
-function show(id) {
-    document.querySelectorAll(".pageSection").forEach(section => {
-        section.style.display = "none";
-    });
-
+function show(id){
+    document.querySelectorAll(".pageSection").forEach(s => s.style.display = "none");
     document.getElementById(id).style.display = "block";
-
-    document.querySelectorAll(".menu button").forEach(button => {
-        button.classList.remove("active");
-    });
-
-    const activeButton = document.querySelector(
-        `.menu button[data-section="${id}"]`
-    );
-
-    if (activeButton) activeButton.classList.add("active");
+    document.querySelectorAll(".menu button").forEach(b => b.classList.remove("active"));
+    const activeBtn = document.querySelector(`.menu button[data-section="${id}"]`);
+    if (activeBtn) activeBtn.classList.add("active");
 }
 
 // ==========================================
 // HELPERS
 // ==========================================
-
-function escapeHtml(str) {
+function escapeHtml(str){
     return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;");
 }
-
-function badge(status) {
-    const cls = String(status).replace(/\s+/g, "");
+function badge(status){
+    const cls = String(status).replace(/\s+/g,"");
     return `<span class="badge ${cls}">${escapeHtml(status)}</span>`;
 }
 
 // ==========================================
-// AUTOMATIC EMAIL NOTIFICATIONS (MAILERSEND)
+// MAILERSEND EMAIL NOTIFICATIONS
 // ==========================================
-
 async function notifyOwnerByEmail(eventTitle, details) {
     const recipient = String(currentCompany.email || "").trim();
-
     if (!recipient) {
         console.warn("No company owner email is registered; notification skipped.");
         return;
     }
-
     try {
         const response = await fetch("/api/send-notification", {
             method: "POST",
@@ -307,17 +431,9 @@ async function notifyOwnerByEmail(eventTitle, details) {
                 occurredAt: new Date().toLocaleString()
             })
         });
-
         const result = await response.json().catch(() => ({}));
-
-        if (!response.ok) {
-            throw new Error(result.error || "Email notification failed");
-        }
-
-        console.info(
-            "BuildWise notification email accepted:",
-            result.messageId || "accepted"
-        );
+        if (!response.ok) throw new Error(result.error || "Email notification failed");
+        console.info("BuildWise notification email accepted:", result.messageId || "accepted");
     } catch (error) {
         console.error("Could not send BuildWise email notification:", error);
     }
@@ -326,75 +442,45 @@ async function notifyOwnerByEmail(eventTitle, details) {
 // ==========================================
 // PROJECTS
 // ==========================================
-
-function saveProject() {
+function saveProject(){
     const name = projectName.value.trim();
-
-    if (name === "") {
+    if (name === ""){
         alert("Enter project name");
         return;
     }
-
-    const progress = Math.min(
-        100,
-        Math.max(0, Number(projectProgress.value) || 0)
-    );
-
-    const projectAction = editProjectIndex === -1
-        ? "New project created"
-        : "Project details updated";
-
+    const progress = Math.min(100, Math.max(0, Number(projectProgress.value) || 0));
+    const projectAction = editProjectIndex === -1 ? "New project created" : "Project details updated";
     const project = {
         name,
         location: projectLocation.value.trim(),
         status: projectStatus.value,
-        budget: Number(projectBudget.value) || 0,
         deadline: projectDeadline.value,
         workers: Number(projectWorkers.value) || 0,
         progress
     };
-
-    if (editProjectIndex === -1) {
+    if (editProjectIndex === -1){
         projects.push(project);
     } else {
         projects[editProjectIndex] = project;
         cancelProjectEdit();
     }
-
     save();
     displayProjects();
     clearProjectForm();
-
-    notifyOwnerByEmail(
-        projectAction,
-        `Project: ${project.name}
-Status: ${project.status}
-Progress: ${project.progress}%
-Budget: ₹${project.budget}`
-    );
+    notifyOwnerByEmail(projectAction, `Project: ${project.name}\nStatus: ${project.status}\nProgress: ${project.progress}%`);
 }
 
-function displayProjects() {
+function displayProjects(){
     const table = document.getElementById("projectsTable");
-
-    if (projects.length === 0) {
-        table.innerHTML = `
-            <tr class="empty-row">
-                <td colspan="5">No projects yet</td>
-            </tr>
-        `;
+    if (projects.length === 0){
+        table.innerHTML = `<tr class="empty-row"><td colspan="5">No projects yet</td></tr>`;
     } else {
-        table.innerHTML = projects.map((p, i) => `
+        table.innerHTML = projects.map((p,i) => `
             <tr>
                 <td>${escapeHtml(p.name)}</td>
                 <td>${escapeHtml(p.location)}</td>
                 <td>${badge(p.status)}</td>
-                <td>
-                    <div class="progressBar">
-                        <span style="width:${p.progress}%"></span>
-                    </div>
-                    ${p.progress}%
-                </td>
+                <td><div class="progressBar"><span style="width:${p.progress}%"></span></div>${p.progress}%</td>
                 <td>
                     <button class="action view" onclick="viewProject(${i})">View</button>
                     <button class="action edit" onclick="editProject(${i})">Edit</button>
@@ -403,134 +489,93 @@ function displayProjects() {
             </tr>
         `).join("");
     }
-
     document.getElementById("projectTotal").textContent = projects.length;
 }
 
-function editProject(i) {
+function editProject(i){
     const p = projects[i];
-
     projectName.value = p.name;
     projectLocation.value = p.location;
     projectStatus.value = p.status;
-    projectBudget.value = p.budget;
     projectDeadline.value = p.deadline;
     projectWorkers.value = p.workers;
     projectProgress.value = p.progress;
-
     editProjectIndex = i;
     projectSaveBtn.textContent = "Update Project";
     projectCancelBtn.style.display = "inline-block";
-
     projects_scrollIntoView();
 }
-
-function projects_scrollIntoView() {
-    document.getElementById("projects").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+function projects_scrollIntoView(){
+    document.getElementById("projects").scrollIntoView({behavior:"smooth", block:"start"});
 }
-
-function cancelProjectEdit() {
+function cancelProjectEdit(){
     editProjectIndex = -1;
     projectSaveBtn.textContent = "Add Project";
     projectCancelBtn.style.display = "none";
     clearProjectForm();
 }
-
-function deleteProject(i) {
-    if (confirm("Delete this project?")) {
-        projects.splice(i, 1);
-
+function deleteProject(i){
+    if (confirm("Delete this project?")){
+        projects.splice(i,1);
         if (editProjectIndex === i) cancelProjectEdit();
-
         save();
         displayProjects();
     }
 }
-
-function viewProject(i) {
+function viewProject(i){
     const p = projects[i];
-
     document.getElementById("projectDetails").innerHTML = `
         <p><b>Name:</b> ${escapeHtml(p.name)}</p>
         <p><b>Location:</b> ${escapeHtml(p.location)}</p>
         <p><b>Status:</b> ${escapeHtml(p.status)}</p>
-        <p><b>Budget:</b> ₹${p.budget}</p>
         <p><b>Deadline:</b> ${escapeHtml(p.deadline) || "-"}</p>
         <p><b>Workers assigned:</b> ${p.workers}</p>
         <p><b>Progress:</b> ${p.progress}%</p>
     `;
-
     document.getElementById("detailsModal").style.display = "flex";
 }
-
-function closeDetails() {
+function closeDetails(){
     document.getElementById("detailsModal").style.display = "none";
 }
-
-function clearProjectForm() {
-    document.querySelectorAll("#projects input").forEach(input => {
-        input.value = "";
-    });
-
+function clearProjectForm(){
+    document.querySelectorAll("#projects input").forEach(i => i.value = "");
     projectStatus.value = "Planning";
 }
 
 // ==========================================
 // WORKERS
 // ==========================================
-
-function saveWorker() {
+function saveWorker(){
     const name = workerName.value.trim();
-
-    if (name === "") {
+    if (name === ""){
         alert("Enter worker name");
         return;
     }
-
-    const workerAction = editWorkerIndex === -1
-        ? "New worker added"
-        : "Worker details updated";
-
+    const workerAction = editWorkerIndex === -1 ? "New worker added" : "Worker details updated";
     const worker = {
         name,
         role: workerRole.value.trim(),
         phone: workerPhone.value.trim(),
         status: workerStatus.value
     };
-
-    if (editWorkerIndex === -1) {
+    if (editWorkerIndex === -1){
         workers.push(worker);
     } else {
         workers[editWorkerIndex] = worker;
         cancelWorkerEdit();
     }
-
     save();
     displayWorkers();
     clearWorkerForm();
-
-    notifyOwnerByEmail(
-        workerAction,
-        `Worker: ${worker.name}
-Role: ${worker.role}
-Status: ${worker.status}`
-    );
+    notifyOwnerByEmail(workerAction, `Worker: ${worker.name}\nRole: ${worker.role}\nStatus: ${worker.status}`);
 }
 
-function displayWorkers() {
+function displayWorkers(){
     const table = document.getElementById("workersTable");
-
-    if (workers.length === 0) {
-        table.innerHTML = `
-            <tr class="empty-row">
-                <td colspan="5">No workers added yet</td>
-            </tr>
-        `;
+    if (workers.length === 0){
+        table.innerHTML = `<tr class="empty-row"><td colspan="5">No workers added yet</td></tr>`;
     } else {
-        table.innerHTML = workers.map((w, i) => `
+        table.innerHTML = workers.map((w,i) => `
             <tr>
                 <td>${escapeHtml(w.name)}</td>
                 <td>${escapeHtml(w.role)}</td>
@@ -543,104 +588,72 @@ function displayWorkers() {
             </tr>
         `).join("");
     }
-
     document.getElementById("workerTotal").textContent = workers.length;
+    if (document.getElementById("taskWorker")) taskWorkerOptions(document.getElementById("taskWorker").value);
 }
-
-function editWorker(i) {
+function editWorker(i){
     const w = workers[i];
-
     workerName.value = w.name;
     workerRole.value = w.role;
     workerPhone.value = w.phone;
     workerStatus.value = w.status;
-
     editWorkerIndex = i;
     workerSaveBtn.textContent = "Update Worker";
     workerCancelBtn.style.display = "inline-block";
 }
-
-function cancelWorkerEdit() {
+function cancelWorkerEdit(){
     editWorkerIndex = -1;
     workerSaveBtn.textContent = "Add Worker";
     workerCancelBtn.style.display = "none";
     clearWorkerForm();
 }
-
-function deleteWorker(i) {
-    if (confirm("Delete this worker?")) {
-        workers.splice(i, 1);
-
+function deleteWorker(i){
+    if (confirm("Delete this worker?")){
+        workers.splice(i,1);
         if (editWorkerIndex === i) cancelWorkerEdit();
-
         save();
         displayWorkers();
     }
 }
-
-function clearWorkerForm() {
-    document.querySelectorAll("#workers input").forEach(input => {
-        input.value = "";
-    });
-
+function clearWorkerForm(){
+    document.querySelectorAll("#workers input").forEach(i => i.value = "");
     workerStatus.value = "Working";
 }
-</script>
 
-<script>
 // ==========================================
 // MATERIALS
 // ==========================================
-
-function saveMaterial() {
+function saveMaterial(){
     const name = materialName.value.trim();
-
-    if (name === "") {
+    if (name === ""){
         alert("Enter material name");
         return;
     }
-
-    const materialAction = editMaterialIndex === -1
-        ? "New material added"
-        : "Material stock updated";
-
+    const materialAction = editMaterialIndex === -1 ? "New material added" : "Material stock updated";
     const material = {
         name,
         quantity: materialQuantity.value.trim(),
         unit: materialUnit.value.trim(),
         status: materialStatus.value
     };
-
-    if (editMaterialIndex === -1) {
+    if (editMaterialIndex === -1){
         materials.push(material);
     } else {
         materials[editMaterialIndex] = material;
         cancelMaterialEdit();
     }
-
     save();
     displayMaterials();
     clearMaterialForm();
-
-    notifyOwnerByEmail(
-        materialAction,
-        `Material: ${material.name}
-Quantity: ${material.quantity} ${material.unit}
-Status: ${material.status}`
-    );
+    notifyOwnerByEmail(materialAction, `Material: ${material.name}\nQuantity: ${material.quantity} ${material.unit}\nStatus: ${material.status}`);
 }
 
-function displayMaterials() {
+function displayMaterials(){
     const table = document.getElementById("materialsTable");
-
-    if (materials.length === 0) {
-        table.innerHTML = `
-            <tr class="empty-row">
-                <td colspan="5">No materials added yet</td>
-            </tr>
-        `;
+    if (materials.length === 0){
+        table.innerHTML = `<tr class="empty-row"><td colspan="5">No materials added yet</td></tr>`;
     } else {
-        table.innerHTML = materials.map((m, i) => `
+        table.innerHTML = materials.map((m,i) => `
             <tr>
                 <td>${escapeHtml(m.name)}</td>
                 <td>${escapeHtml(m.quantity)}</td>
@@ -653,230 +666,204 @@ function displayMaterials() {
             </tr>
         `).join("");
     }
-
     document.getElementById("materialTotal").textContent = materials.length;
 }
-
-function editMaterial(i) {
+function editMaterial(i){
     const m = materials[i];
-
     materialName.value = m.name;
     materialQuantity.value = m.quantity;
     materialUnit.value = m.unit;
     materialStatus.value = m.status;
-
     editMaterialIndex = i;
     materialSaveBtn.textContent = "Update Material";
     materialCancelBtn.style.display = "inline-block";
 }
-
-function cancelMaterialEdit() {
+function cancelMaterialEdit(){
     editMaterialIndex = -1;
     materialSaveBtn.textContent = "Add Material";
     materialCancelBtn.style.display = "none";
     clearMaterialForm();
 }
-
-function deleteMaterial(i) {
-    if (confirm("Delete this material?")) {
-        materials.splice(i, 1);
-
+function deleteMaterial(i){
+    if (confirm("Delete this material?")){
+        materials.splice(i,1);
         if (editMaterialIndex === i) cancelMaterialEdit();
-
         save();
         displayMaterials();
     }
 }
-
-function clearMaterialForm() {
-    document.querySelectorAll("#materials input").forEach(input => {
-        input.value = "";
-    });
-
+function clearMaterialForm(){
+    document.querySelectorAll("#materials input").forEach(i => i.value = "");
     materialStatus.value = "Available";
 }
 
 // ==========================================
-// FINANCE
+// TASK MANAGEMENT
 // ==========================================
-
-function updateBudget() {
-    const val = Number(financeBudget.value);
-
-    if (financeBudget.value === "" || isNaN(val)) {
-        alert("Enter a valid budget amount");
-        return;
-    }
-
-    const previousBudget = budget;
-
-    budget = val;
-    financeBudget.value = "";
-
+function taskWorkerOptions(selected = ""){
+    const select = document.getElementById("taskWorker");
+    select.innerHTML = '<option value="">Unassigned</option>' + workers.map(w =>
+        `<option value="${escapeHtml(w.name)}" ${w.name === selected ? "selected" : ""}>${escapeHtml(w.name)}</option>`
+    ).join("");
+}
+function saveTask(){
+    const name = document.getElementById("taskName").value.trim();
+    if (!name){ alert("Enter a task name"); return; }
+    const task = {
+        id: editTaskIndex === -1 ? (Date.now() + Math.random()).toString(36) : tasks[editTaskIndex].id,
+        name,
+        worker: document.getElementById("taskWorker").value,
+        deadline: document.getElementById("taskDeadline").value,
+        priority: document.getElementById("taskPriority").value,
+        status: document.getElementById("taskStatus").value
+    };
+    const action = editTaskIndex === -1 ? "New task assigned" : "Task updated";
+    if (editTaskIndex === -1) tasks.push(task);
+    else { tasks[editTaskIndex] = task; editTaskIndex = -1; }
     save();
-    updateFinance();
-
-    notifyOwnerByEmail(
-        "Project budget changed",
-        `Previous budget: ₹${previousBudget}
-New budget: ₹${budget}`
-    );
+    clearTaskForm();
+    displayTasks();
+    notifyOwnerByEmail(action, `Task: ${task.name}\nAssigned to: ${task.worker || "Unassigned"}\nDeadline: ${task.deadline || "Not set"}\nPriority: ${task.priority}\nStatus: ${task.status}`);
 }
-
-function saveExpense() {
-    const name = expenseName.value.trim();
-    const amount = Number(expenseAmount.value);
-
-    if (name === "") {
-        alert("Enter expense name");
-        return;
-    }
-
-    if (!expenseAmount.value || isNaN(amount) || amount <= 0) {
-        alert("Enter a valid expense amount");
-        return;
-    }
-
-    const expenseAction = editExpenseIndex === -1
-        ? "New expense recorded"
-        : "Expense updated";
-
-    const expense = { name, amount };
-
-    if (editExpenseIndex === -1) {
-        expenses.push(expense);
+function displayTasks(){
+    taskWorkerOptions(document.getElementById("taskWorker")?.value || "");
+    const table = document.getElementById("tasksTable");
+    if (!tasks.length){
+        table.innerHTML = '<tr class="empty-row"><td colspan="6">No tasks created yet</td></tr>';
     } else {
-        expenses[editExpenseIndex] = expense;
-        cancelExpenseEdit();
-    }
-
-    save();
-    updateFinance();
-    clearExpenseForm();
-
-    notifyOwnerByEmail(
-        expenseAction,
-        `Expense: ${expense.name}
-Amount: ₹${expense.amount}`
-    );
-}
-
-function editExpense(i) {
-    const e = expenses[i];
-
-    expenseName.value = e.name;
-    expenseAmount.value = e.amount;
-
-    editExpenseIndex = i;
-    expenseSaveBtn.textContent = "Update Expense";
-    expenseCancelBtn.style.display = "inline-block";
-}
-
-function cancelExpenseEdit() {
-    editExpenseIndex = -1;
-    expenseSaveBtn.textContent = "Add Expense";
-    expenseCancelBtn.style.display = "none";
-    clearExpenseForm();
-}
-
-function deleteExpense(i) {
-    if (confirm("Delete this expense?")) {
-        expenses.splice(i, 1);
-
-        if (editExpenseIndex === i) cancelExpenseEdit();
-
-        save();
-        updateFinance();
-    }
-}
-
-function clearExpenseForm() {
-    expenseName.value = "";
-    expenseAmount.value = "";
-}
-
-function updateFinance() {
-    let spent = 0;
-
-    const table = document.getElementById("expenseTable");
-
-    if (expenses.length === 0) {
-        table.innerHTML = `
-            <tr class="empty-row">
-                <td colspan="3">No expenses added yet</td>
-            </tr>
-        `;
-    } else {
-        table.innerHTML = expenses.map((e, i) => {
-            spent += e.amount;
-
-            return `
-                <tr>
-                    <td>${escapeHtml(e.name)}</td>
-                    <td>₹${e.amount}</td>
-                    <td>
-                        <button class="action edit" onclick="editExpense(${i})">Edit</button>
-                        <button class="action delete" onclick="deleteExpense(${i})">Delete</button>
-                    </td>
-                </tr>
-            `;
+        table.innerHTML = tasks.map((t,i) => {
+            const overdue = t.status !== "Completed" && t.deadline && new Date(t.deadline + "T23:59:59") < new Date();
+            return `<tr>
+                <td>${escapeHtml(t.name)}${overdue ? '<br><span class="badge" style="background:#7f1d1d;color:#fecaca">Overdue</span>' : ''}</td>
+                <td>${escapeHtml(t.worker || "Unassigned")}</td>
+                <td>${escapeHtml(t.deadline || "—")}</td>
+                <td>${badge(t.priority)}</td>
+                <td>${badge(t.status)}</td>
+                <td><button class="action edit" onclick="editTask(${i})">Edit</button>
+                    <button class="action delete" onclick="deleteTask(${i})">Delete</button></td>
+            </tr>`;
         }).join("");
     }
-
-    document.getElementById("financeTotal").textContent = "₹" + budget;
-    document.getElementById("financeSpent").textContent = "₹" + spent;
-    document.getElementById("financeRemaining").textContent = "₹" + (budget - spent);
-    document.getElementById("balanceTotal").textContent = "₹" + (budget - spent);
+    document.getElementById("taskTotal").textContent = tasks.length;
+    document.getElementById("openTaskTotal").textContent = tasks.filter(t => t.status !== "Completed").length;
+    document.getElementById("taskInProgress").textContent = tasks.filter(t => t.status === "In Progress").length;
+    document.getElementById("taskOverdue").textContent = tasks.filter(t => t.status !== "Completed" && t.deadline && new Date(t.deadline + "T23:59:59") < new Date()).length;
+}
+function editTask(i){
+    const t = tasks[i];
+    document.getElementById("taskName").value = t.name;
+    taskWorkerOptions(t.worker);
+    document.getElementById("taskDeadline").value = t.deadline || "";
+    document.getElementById("taskPriority").value = t.priority || "Medium";
+    document.getElementById("taskStatus").value = t.status || "Pending";
+    editTaskIndex = i;
+    document.getElementById("taskSaveBtn").textContent = "Update Task";
+    document.getElementById("taskCancelBtn").style.display = "inline-block";
+}
+function cancelTaskEdit(){ editTaskIndex = -1; clearTaskForm(); }
+function clearTaskForm(){
+    document.getElementById("taskName").value = "";
+    document.getElementById("taskDeadline").value = "";
+    document.getElementById("taskPriority").value = "Medium";
+    document.getElementById("taskStatus").value = "Pending";
+    taskWorkerOptions();
+    document.getElementById("taskSaveBtn").textContent = "Add Task";
+    document.getElementById("taskCancelBtn").style.display = "none";
+}
+function deleteTask(i){
+    if (confirm("Delete this task?")){
+        const removed = tasks.splice(i,1)[0];
+        save(); displayTasks();
+        notifyOwnerByEmail("Task deleted", `Task: ${removed.name}`);
+    }
 }
 
 // ==========================================
-// SAFETY
+// WORKER PAYMENT TRACKING
 // ==========================================
-
-function displaySafety() {
-    const table = document.getElementById("safetyTable");
-
-    table.innerHTML = safety.map(s => `
-        <tr>
-            <td>${escapeHtml(s.task)}</td>
-            <td id="safety-${s.id}">
-                ${s.status === "Completed" ? "Completed ✅" : "Pending"}
-            </td>
-            <td>
-                <button class="btn" onclick="toggleSafety('${s.id}')">
-                    ${s.status === "Completed" ? "Reset" : "Complete"}
-                </button>
-            </td>
-        </tr>
-    `).join("");
+function money(value){
+    return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number(value)||0);
 }
-
-function toggleSafety(id) {
-    const item = safety.find(s => s.id === id);
-
-    if (!item) return;
-
-    item.status = item.status === "Completed" ? "Pending" : "Completed";
-
-    save();
-    displaySafety();
-
-    notifyOwnerByEmail(
-        item.status === "Completed"
-            ? "Safety task completed"
-            : "Safety task reopened",
-        `Task: ${item.task}
-Status: ${item.status}`
-    );
+function workerPaymentOptions(selected=""){
+    const select=document.getElementById("payWorker");
+    select.innerHTML='<option value="">Select worker</option>'+workers.map(w=>`<option value="${escapeHtml(w.name)}" ${w.name===selected?"selected":""}>${escapeHtml(w.name)}</option>`).join("");
+}
+function recordPaid(record){return (record.payments||[]).reduce((sum,p)=>sum+(Number(p.amount)||0),0);}
+function recordBalance(record){return Math.max(0,(Number(record.payable)||0)-recordPaid(record));}
+function recordStatus(record){const paid=recordPaid(record),due=Number(record.payable)||0;return paid<=0?"Pending":paid+0.00001>=due?"Paid":"Partially Paid";}
+function addPayable(){
+    const worker=document.getElementById("payWorker").value;
+    const period=document.getElementById("payPeriod").value.trim();
+    const payable=Number(document.getElementById("payableAmount").value);
+    if(!worker){alert("Select a worker first.");return;}
+    if(!period){alert("Enter a work period or description.");return;}
+    if(!Number.isFinite(payable)||payable<=0){alert("Enter a valid payable amount.");return;}
+    const record={id:(Date.now()+Math.random()).toString(36),worker,period,payable,payments:[],createdAt:new Date().toISOString()};
+    wageRecords.push(record);save();
+    document.getElementById("payPeriod").value="";document.getElementById("payableAmount").value="";
+    displayPayments();
+    notifyOwnerByEmail("Worker wage record added",`Worker: ${worker}\nPeriod: ${period}\nAmount payable: ${money(payable)}`);
+}
+function displayPayments(){
+    workerPaymentOptions(document.getElementById("payWorker")?.value||"");
+    const table=document.getElementById("wageRecordsTable");
+    if(!wageRecords.length)table.innerHTML='<tr class="empty-row"><td colspan="7">No wage records added yet</td></tr>';
+    else table.innerHTML=wageRecords.map(r=>{
+        const paid=recordPaid(r),balance=recordBalance(r),status=recordStatus(r);
+        return `<tr><td>${escapeHtml(r.worker)}</td><td>${escapeHtml(r.period)}</td><td>${money(r.payable)}</td><td>${money(paid)}</td><td>${money(balance)}</td><td>${badge(status)}</td><td><button class="action view" onclick="openPaymentPanel('${r.id}')" ${balance<=0?'disabled style="opacity:.45;cursor:not-allowed"':''}>Pay</button><button class="action edit" onclick="viewPaymentHistory('${r.id}')">History</button><button class="action delete" onclick="deleteWageRecord('${r.id}')">Delete</button></td></tr>`;
+    }).join("");
+    const allPayable=wageRecords.reduce((s,r)=>s+(Number(r.payable)||0),0);
+    const allPaid=wageRecords.reduce((s,r)=>s+recordPaid(r),0);
+    const outstanding=Math.max(0,allPayable-allPaid);
+    document.getElementById("totalPayable").textContent=money(allPayable);
+    document.getElementById("totalPaid").textContent=money(allPaid);
+    document.getElementById("totalOutstanding").textContent=money(outstanding);
+    document.getElementById("dashboardOutstanding").textContent=money(outstanding);
+    const history=[];
+    wageRecords.forEach(r=>(r.payments||[]).forEach(p=>history.push({...p,worker:r.worker,period:r.period})));
+    history.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    document.getElementById("paymentHistoryTable").innerHTML=history.length?history.map(p=>`<tr><td>${escapeHtml(p.date||"—")}</td><td>${escapeHtml(p.worker)}</td><td>${escapeHtml(p.period)}</td><td>${money(p.amount)}</td><td>${escapeHtml(p.method||"—")}</td></tr>`).join(""):'<tr class="empty-row"><td colspan="5">No payments recorded yet</td></tr>';
+}
+function openPaymentPanel(id){
+    const r=wageRecords.find(x=>x.id===id);if(!r)return;
+    selectedWageId=id;
+    document.getElementById("paymentTargetText").textContent=`${r.worker} • ${r.period} • Balance due: ${money(recordBalance(r))}`;
+    document.getElementById("paymentAmount").max=recordBalance(r).toFixed(2);
+    document.getElementById("paymentAmount").value="";
+    document.getElementById("paymentDate").value=new Date().toISOString().slice(0,10);
+    document.getElementById("paymentMethod").value="UPI";
+    document.getElementById("recordPaymentPanel").style.display="block";
+    document.getElementById("recordPaymentPanel").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function closePaymentPanel(){selectedWageId=null;document.getElementById("recordPaymentPanel").style.display="none";}
+function savePayment(){
+    const r=wageRecords.find(x=>x.id===selectedWageId);if(!r)return;
+    const amount=Number(document.getElementById("paymentAmount").value);
+    const date=document.getElementById("paymentDate").value;
+    const method=document.getElementById("paymentMethod").value;
+    const balance=recordBalance(r);
+    if(!Number.isFinite(amount)||amount<=0){alert("Enter a valid payment amount.");return;}
+    if(amount>balance+0.00001){alert(`Payment cannot exceed the outstanding balance of ${money(balance)}.`);return;}
+    if(!date){alert("Select the payment date.");return;}
+    r.payments=r.payments||[];r.payments.push({id:(Date.now()+Math.random()).toString(36),amount,date,method});
+    save();displayPayments();closePaymentPanel();
+    notifyOwnerByEmail("Worker payment recorded",`Worker: ${r.worker}\nPeriod: ${r.period}\nPayment: ${money(amount)}\nMethod: ${method}\nRemaining balance: ${money(recordBalance(r))}`);
+}
+function viewPaymentHistory(id){
+    const r=wageRecords.find(x=>x.id===id);if(!r)return;
+    const lines=(r.payments||[]).map(p=>`${p.date} — ${money(p.amount)} (${p.method})`).join("\n")||"No payments recorded yet.";
+    alert(`${r.worker} — ${r.period}\nPayable: ${money(r.payable)}\nPaid: ${money(recordPaid(r))}\nBalance: ${money(recordBalance(r))}\n\nPayment history:\n${lines}`);
+}
+function deleteWageRecord(id){
+    const r=wageRecords.find(x=>x.id===id);if(!r)return;
+    if(!confirm(`Delete the wage record for ${r.worker} (${r.period}) and its payment history?`))return;
+    wageRecords=wageRecords.filter(x=>x.id!==id);save();displayPayments();
 }
 
 // ==========================================
 // REPORTS
 // ==========================================
-
-function generateReport() {
-    const spent = expenses.reduce((sum, e) => sum + e.amount, 0);
-
+function generateReport(){
     const text =
 `BUILDWISE AI REPORT
 Company: ${currentCompany.company}
@@ -886,10 +873,8 @@ Generated: ${new Date().toLocaleString()}
 Projects: ${projects.length}
 Workers: ${workers.length}
 Materials: ${materials.length}
-
-Budget: ₹${budget}
-Spent: ₹${spent}
-Remaining: ₹${budget - spent}
+Wage Records: ${wageRecords.length}
+Outstanding Worker Pay: ${money(wageRecords.reduce((s,r)=>s+recordBalance(r),0))}
 
 --- PROJECTS ---
 ${projects.map(p => `${p.name} (${p.location}) - ${p.status} - ${p.progress}%`).join("\n") || "None"}
@@ -900,90 +885,35 @@ ${workers.map(w => `${w.name} - ${w.role} - ${w.status}`).join("\n") || "None"}
 --- MATERIALS ---
 ${materials.map(m => `${m.name} - ${m.quantity} ${m.unit} - ${m.status}`).join("\n") || "None"}
 
---- SAFETY ---
-${safety.map(s => `${s.task}: ${s.status}`).join("\n")}
-`;
+--- TASKS ---
+${tasks.map(t => `${t.name} - ${t.worker || "Unassigned"} - ${t.status} - Due: ${t.deadline || "Not set"}`).join("\n") || "None"}
 
+--- WORKER PAYMENTS ---
+${wageRecords.map(r => `${r.worker} - ${r.period} - Payable: ${money(r.payable)} - Paid: ${money(recordPaid(r))} - Balance: ${money(recordBalance(r))}\n${(r.payments||[]).map(p => `  ${p.date}: ${money(p.amount)} via ${p.method}`).join("\n")}`).join("\n") || "None"}
+`;
     const blob = new Blob([text], { type: "text/plain" });
     const a = document.createElement("a");
-
     a.href = URL.createObjectURL(blob);
-    a.download = currentCompany.company.replace(/\s+/g, "_") + "_Report.txt";
+    a.download = currentCompany.company.replace(/\s+/g,"_") + "_Report.txt";
     a.click();
-
-    URL.revokeObjectURL(a.href);
 }
 
-function drawBudgetPie(spentAmount, remainingAmount) {
-    const canvas = document.getElementById("budgetChart");
-    const ctx = canvas.getContext("2d");
-
-    ctx.clearRect(0, 0, 700, 350);
-
-    const total = (spentAmount + remainingAmount) || 1;
-    let start = 0;
-
-    const spentAngle = (spentAmount / total) * Math.PI * 2;
-
-    ctx.fillStyle = "#2563eb";
-    ctx.beginPath();
-    ctx.moveTo(170, 170);
-    ctx.arc(170, 170, 120, start, start + spentAngle);
-    ctx.closePath();
-    ctx.fill();
-
-    start += spentAngle;
-
-    ctx.fillStyle = "#16a34a";
-    ctx.beginPath();
-    ctx.moveTo(170, 170);
-    ctx.arc(170, 170, 120, start, start + Math.PI * 2);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = "#000";
-    ctx.font = "24px Arial";
-    ctx.fillText("Budget Analysis", 360, 80);
-
-    ctx.fillStyle = "#2563eb";
-    ctx.fillRect(360, 120, 25, 25);
-
-    ctx.fillStyle = "#000";
-    ctx.fillText("Spent", 400, 140);
-
-    ctx.fillStyle = "#16a34a";
-    ctx.fillRect(360, 170, 25, 25);
-
-    ctx.fillStyle = "#000";
-    ctx.fillText("Remaining", 400, 190);
-}
-
-async function downloadImageReport() {
+async function downloadImageReport(){
     const report = document.getElementById("reportCard");
-
     report.style.display = "block";
-
     document.getElementById("rCompany").innerText = currentCompany.company;
     document.getElementById("rOwner").innerText = currentCompany.owner;
     document.getElementById("rDate").innerText = new Date().toLocaleString();
-
     document.getElementById("rProjects").innerText = projects.length;
     document.getElementById("rWorkers").innerText = workers.length;
     document.getElementById("rMaterials").innerText = materials.length;
-    document.getElementById("rBudget").innerText = "₹" + budget;
-
+    document.getElementById("rTasks").innerText = tasks.length;
+    document.getElementById("rPayments").innerText = `Payable: ${money(wageRecords.reduce((s,r)=>s+(Number(r.payable)||0),0))} | Paid: ${money(wageRecords.reduce((s,r)=>s+recordPaid(r),0))} | Outstanding: ${money(wageRecords.reduce((s,r)=>s+recordBalance(r),0))}`;
     document.getElementById("reportID").innerText = "BW-" + Date.now();
-
-    const spent = expenses.reduce((sum, e) => sum + e.amount, 0);
-    const remaining = Math.max(budget - spent, 0);
-
-    drawBudgetPie(spent, remaining);
-
     try {
         const canvas = await html2canvas(report, { scale: 2 });
         const link = document.createElement("a");
-
-        link.download = currentCompany.company.replace(/\s+/g, "_") + "_Report.png";
+        link.download = currentCompany.company.replace(/\s+/g,"_") + "_Report.png";
         link.href = canvas.toDataURL();
         link.click();
     } finally {
@@ -992,23 +922,20 @@ async function downloadImageReport() {
 }
 
 // ==========================================
-// SAVE DATA
+// SAVE
 // ==========================================
-
-function save() {
+function save(){
     localStorage.setItem(K("projects"), JSON.stringify(projects));
     localStorage.setItem(K("workers"), JSON.stringify(workers));
     localStorage.setItem(K("materials"), JSON.stringify(materials));
-    localStorage.setItem(K("expenses"), JSON.stringify(expenses));
-    localStorage.setItem(K("budget"), budget);
-    localStorage.setItem(K("safety"), JSON.stringify(safety));
+    localStorage.setItem(K("tasks"), JSON.stringify(tasks));
+    localStorage.setItem(K("wageRecords"), JSON.stringify(wageRecords));
 }
 
 // ==========================================
 // LOGOUT
 // ==========================================
-
-function logout() {
+function logout(){
     localStorage.removeItem("currentCompany");
     window.location.href = "index.html";
 }
@@ -1016,13 +943,14 @@ function logout() {
 // ==========================================
 // INITIAL LOAD
 // ==========================================
-
+applyTheme(localStorage.getItem("buildwise-theme") || "dark");
 show("dashboard");
 displayProjects();
 displayWorkers();
 displayMaterials();
-updateFinance();
-displaySafety();
+taskWorkerOptions();
+displayTasks();
+displayPayments();
 
 </script>
 </body>
