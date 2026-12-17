@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildWise AI | Construction Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
+body{min-height:100vh;background:#071426;color:#fff;overflow-x:hidden}
+.background{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 15%,#1d4ed855,transparent 35%),radial-gradient(circle at 85% 85%,#f59e0b30,transparent 35%),linear-gradient(135deg,#071426,#10284a)}
+.container{width:min(1150px,94%);min-height:100vh;margin:auto;display:grid;grid-template-columns:1fr 440px;gap:65px;align-items:center;padding:55px 0}
+.brand{max-width:590px}
+.logo{width:70px;height:70px;border-radius:22px;background:linear-gradient(135deg,#2563eb,#60a5fa);display:grid;place-items:center;font-size:34px;box-shadow:0 15px 40px #2563eb55;margin-bottom:28px}
+.brand h1{font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-2px;margin-bottom:20px}
+.brand h1 span{color:#fbbf24}
+.brand>p{color:#b8c7dc;font-size:17px;line-height:1.8;max-width:510px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:35px}
+.feature{padding:15px;border:1px solid #ffffff18;background:#ffffff09;border-radius:14px;color:#dce8f7;font-size:14px}
+.card{background:#ffffff12;border:1px solid #ffffff25;backdrop-filter:blur(22px);border-radius:24px;padding:30px;box-shadow:0 25px 80px #0005}
+.card h2{font-size:25px;margin-bottom:8px}
+.muted{color:#aebdd1;font-size:13px;line-height:1.6}
+.field{margin-top:17px}
+label{display:block;font-size:13px;color:#dce8f7;margin-bottom:8px}
+input{width:100%;padding:13px 14px;border:1px solid #ffffff22;background:#071426aa;color:white;border-radius:11px;outline:none;font-size:14px}
+input:focus{border-color:#60a5fa;box-shadow:0 0 0 3px #3b82f622}
+input::placeholder{color:#8394ab}
+button{border:0;cursor:pointer;border-radius:11px;padding:13px 16px;font-weight:700;font-size:14px;transition:.2s}
+.primary{width:100%;margin-top:22px;background:linear-gradient(100deg,#2563eb,#3b82f6);color:#fff}
+.primary:hover{transform:translateY(-2px);box-shadow:0 10px 25px #2563eb55}
+.secondary{background:#ffffff12;color:#fff;border:1px solid #ffffff20}
+.danger{background:#7f1d1d;color:white}
+hr{border:0;border-top:1px solid #ffffff20;margin:25px 0}
+.savedCompany{background:#ffffff0c;border:1px solid #ffffff18;padding:14px;border-radius:13px;margin-top:12px}
+.savedCompany h4{font-size:14px}
+.savedCompany p{font-size:12px;color:#aebdd1;margin-top:5px}
+.btnRow{display:flex;gap:8px;margin-top:12px}
+.btnRow button{flex:1;padding:9px;font-size:12px}
+#companyList{max-height:230px;overflow:auto}
+.empty{font-size:13px;color:#aebdd1;margin-top:12px}
+.loading{position:fixed;inset:0;background:#071426;display:grid;place-items:center;z-index:20;transition:.4s}
+.loading-inner{text-align:center}
+.loading-inner div{font-size:55px;margin-bottom:15px}
+.loading-inner p{color:#aebdd1;margin-top:8px}
+@media(max-width:850px){.container{grid-template-columns:1fr;gap:35px;padding:35px 0}.brand{text-align:center;margin:auto}.brand .logo{margin:0 auto 22px}.brand>p{margin:auto}.features{max-width:500px;margin:25px auto}.card{width:min(100%,480px);margin:auto}}
+@media(max-width:430px){.card{padding:22px}.features{grid-template-columns:1fr 1fr}.brand h1{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="background"></div>
+
+<div class="loading" id="loadingScreen">
+  <div class="loading-inner">
+    <div>🏗️</div>
+    <h2>BuildWise AI</h2>
+    <p>Preparing your workspace...</p>
+  </div>
+</div>
+
+<main class="container">
+  <section class="brand">
+    <div class="logo">🏗️</div>
+    <h1>Build smarter.<br><span>BuildWise.</span></h1>
+    <p>A smarter way to manage construction projects, teams, materials, finances and site safety — all from one workspace.</p>
+    <div class="features">
+      <div class="feature">📊 Project tracking</div>
+      <div class="feature">👷 Workforce management</div>
+      <div class="feature">🧱 Material inventory</div>
+      <div class="feature">💰 Budget monitoring</div>
+      <div class="feature">🦺 Safety management</div>
+      <div class="feature">📧 Email notifications</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Create your workspace</h2>
+    <p class="muted">Register your construction company to get started.</p>
+
+    <form id="registrationForm">
+      <div class="field">
+        <label for="company">Company name</label>
+        <input id="company" required maxlength="100" placeholder="ABC Constructions">
+      </div>
+      <div class="field">
+        <label for="owner">Owner name</label>
+        <input id="owner" required maxlength="100" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="email">Owner email address</label>
+        <input id="email" type="email" required placeholder="owner@company.com">
+      </div>
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input id="phone" type="tel" required minlength="10" placeholder="+91 9876543210">
+      </div>
+      <button class="primary" type="submit">Create workspace →</button>
+    </form>
+
+    <hr>
+    <h3 style="font-size:16px">Previous registrations</h3>
+    <p class="muted">Continue with a previously registered company.</p>
+    <div id="companyList"></div>
+    <button class="secondary" style="width:100%;margin-top:15px" onclick="clearRegistration()">Clear registrations</button>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function read(key, fallback = []) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function initializeStorage(companyID) {
+  const collections = ["projects","workers","materials","expenses"];
+  collections.forEach(name => {
+    const key = companyID + "_" + name;
+    if (!localStorage.getItem(key)) localStorage.setItem(key,"[]");
+  });
+
+  const budgetKey = companyID + "_budget";
+  if (!localStorage.getItem(budgetKey)) localStorage.setItem(budgetKey,"0");
+
+  const safetyKey = companyID + "_safety";
+  if (!localStorage.getItem(safetyKey)) {
+    localStorage.setItem(safetyKey,JSON.stringify([
+      {id:"helmet",task:"Helmet Inspection",status:"Pending"},
+      {id:"equipment",task:"Equipment Check",status:"Pending"},
+      {id:"training",task:"Emergency Training",status:"Pending"}
+    ]));
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g,c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function openCompany(company) {
+  localStorage.setItem("currentCompany",JSON.stringify(company));
+  initializeStorage(company.companyID);
+  location.href = "index3.html";
+}
+
+$("registrationForm").addEventListener("submit",event => {
+  event.preventDefault();
+
+  const company = $("company").value.trim();
+  const owner = $("owner").value.trim();
+  const email = $("email").value.trim();
+  const phone = $("phone").value.trim();
+
+  if (!company || !owner || !email || phone.replace(/\D/g,"").length < 10) {
+    alert("Please enter valid registration details.");
+    return;
+  }
+
+  const companies = read("companies");
+  const existing = companies.find(c =>
+    c.company.toLowerCase() === company.toLowerCase() &&
+    c.owner.toLowerCase() === owner.toLowerCase()
+  );
+
+  if (existing) {
+    existing.email = email;
+    existing.phone = phone;
+    openCompany(existing);
+    return;
+  }
+
+  const registration = {
+    company, owner, email, phone,
+    companyID:"BW-" + Date.now(),
+    registeredOn:new Date().toLocaleString()
+  };
+
+  companies.push(registration);
+  localStorage.setItem("companies",JSON.stringify(companies));
+  openCompany(registration);
+});
+
+function loadCompanies() {
+  const companies = read("companies");
+  const list = $("companyList");
+
+  if (!companies.length) {
+    list.innerHTML = '<p class="empty">No previous registrations found.</p>';
+    return;
+  }
+
+  list.innerHTML = companies.map((company,index) => `
+    <div class="savedCompany">
+      <h4>${escapeHTML(company.company)}</h4>
+      <p>${escapeHTML(company.owner)} · ${escapeHTML(company.email)}</p>
+      <div class="btnRow">
+        <button class="primary" onclick="continueCompany(${index})">Continue</button>
+        <button class="danger" onclick="deleteCompany(${index})">Delete</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function continueCompany(index) {
+  const companies = read("companies");
+  if (companies[index]) openCompany(companies[index]);
+}
+
+function deleteCompany(index) {
+  if (!confirm("Delete this saved registration?")) return;
+  const companies = read("companies");
+  companies.splice(index,1);
+  localStorage.setItem("companies",JSON.stringify(companies));
+  loadCompanies();
+}
+
+function clearRegistration() {
+  if (!confirm("Delete all saved company registrations?")) return;
+  localStorage.removeItem("companies");
+  localStorage.removeItem("currentCompany");
+  loadCompanies();
+}
+
+window.addEventListener("load",() => {
+  const current = read("currentCompany",null);
+  if (current) {
+    location.replace("index3.html");
+    return;
+  }
+  loadCompanies();
+  setTimeout(() => {
+    $("loadingScreen").style.opacity = "0";
+    setTimeout(() => $("loadingScreen").remove(),450);
+  },450);
+});
+</script>
+</body>
+</html>
